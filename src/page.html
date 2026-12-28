@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>서울 택시</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#c9d2d8;font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{display:block}
+[hidden]{display:none!important}
+#top{position:fixed;inset:calc(env(safe-area-inset-top) + 14px) 18px auto;text-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:none}
+.row{display:flex;justify-content:space-between;align-items:flex-end}.row b{font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}.row small{font-size:14px}
+#line{margin:8px 0;height:4px;background:rgba(255,255,255,.35)}#bar{height:4px;background:#f08a2c;width:0}
+#sub{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}#say{margin:12px 0 0;font-size:16px;line-height:1.4;background:rgba(16,18,24,.62);padding:9px 12px;border-radius:8px;text-shadow:none;width:fit-content}
+#tip{margin:8px 0 0;font-size:18px;font-weight:700;color:#ffc46b}
+#toast{position:fixed;left:18px;right:18px;top:34%;text-align:center;font-size:20px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}#toast.bad{color:#ff9d8a}
+#mode{position:fixed;left:18px;right:18px;max-width:460px;margin:0 auto;bottom:calc(env(safe-area-inset-bottom) + 98px);display:flex;gap:10px;justify-content:center}#mode button{width:auto;height:44px;padding:0 16px;font-size:14px}
+#panel{position:fixed;left:18px;right:18px;max-width:460px;margin:0 auto;bottom:calc(env(safe-area-inset-bottom) + 156px);background:rgba(16,18,24,.86);padding:14px;border-radius:12px}#panel p{margin:0 0 10px;font-size:14px}
+#tech{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#panel button{height:44px;width:auto;font-size:13px;border-radius:8px;padding:0 4px;background:rgba(255,255,255,.13)}#panel button[aria-pressed=true]{background:#b85c14}#panel #real{width:100%;margin-top:8px;font-size:15px}
+#start{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(8,10,16,.52);text-align:center;padding:24px}#start h1{margin:0;font-size:52px;font-weight:900;letter-spacing:-.02em}#start p{margin:0;font-size:17px;line-height:1.6;white-space:pre-line}#t2{font-size:22px!important;font-weight:700}#go{width:200px;height:58px;font-size:20px;background:#c9661a;margin-top:10px}
+#fade{position:fixed;inset:0;background:#07080c;display:grid;place-items:center;text-align:center;font-size:24px;font-weight:700;line-height:1.6;white-space:pre-line;opacity:0;pointer-events:none;transition:opacity .3s}#fade.on{opacity:1}
+#ui:not(.act) #top,#ui:not(.act) .pad{visibility:hidden}
+.pad{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 22px);display:flex;gap:12px}.pad.l{left:18px}.pad.r{right:18px}
+button{font:600 16px/1 inherit;font-family:inherit;color:#fff;background:rgba(25,28,32,.62);border:0;border-radius:12px;width:68px;height:64px;touch-action:none;-webkit-tap-highlight-color:transparent}
+button:active{background:rgba(25,28,32,.9)}button:focus-visible{outline:3px solid #f08a2c}
+</style></head><body><canvas id="c"></canvas>
+<div id="ui"><div id="top"><div class="row"><div><small id="lbl">손님까지</small><br><b id="dist">0</b> m</div><div><b id="spd">0</b> km/h</div></div><div id="line"><div id="bar"></div></div><div class="row" id="sub"><span>남은 시간 <span id="time">3:00</span></span><span>손님 <span id="num">0명</span></span><span id="won">0원</span></div><p id="say"></p><p id="tip" role="status"></p></div>
+<div id="toast" role="status"></div>
+<div id="panel" hidden><p>운전을 멈췄습니다. 하나씩 꺼서 비교해 보세요.</p><div id="tech"><button>노이즈</button><button>노멀 맵</button><button>러프니스</button><button>AO 음영</button><button>밤하늘</button><button>그림자</button><button>물 반사</button><button>빛 투과</button><button>물보라</button><button>빛줄기</button><button>모션 블러</button><button>색 보정</button></div><button id="real"></button></div>
+<div class="pad l"><button id="bl" aria-label="왼쪽">왼쪽</button><button id="br" aria-label="오른쪽">오른쪽</button></div><div class="pad r"><button id="bd">감속</button><button id="bu">가속</button></div>
+<div id="start"><h1 id="t1">서울 택시</h1><p id="t2">3분 동안 손님을 태워 드리세요</p><p id="t3">노란 구역에 세우면 손님이 타고 내립니다
+감속을 길게 누르면 후진합니다
+컴퓨터에서는 방향키로 운전합니다</p><button id="go">영업 시작</button></div>
+<div id="mode"><button id="set" aria-expanded="false">화면 설정</button><button id="snd"></button></div>
+<div id="fade"></div></div>
+<script>if(location.hash.match(/film|ep2|render/))document.getElementById('ui').remove()</script>
+<script>/*BUNDLE*/</script></body></html>

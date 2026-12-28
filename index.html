@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울 택시: 게임과 지시문</title>
+<meta name="description" content="비 온 뒤 서울의 밤거리를 달리는 3D 택시 게임과, 만들 때 쓴 그림·소리 지시문">
+<style>
+:root{--bg:#f6f5f2;--ink:#1c1d21;--dim:#5d5f66;--line:#d9d6ce;--card:#fff;--go:#b4560f}
+@media(prefers-color-scheme:dark){:root{--bg:#14151a;--ink:#ecebe7;--dim:#a3a5ad;--line:#33353d;--card:#1d1f26;--go:#c9661a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:44px 20px 80px}h1{font-size:40px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}h2{font-size:26px;margin:56px 0 12px;padding-top:20px;border-top:1px solid var(--line)}h3{font-size:19px;margin:32px 0 6px}p{margin:0 0 12px}
+.lead{color:var(--dim);margin-bottom:22px}.play{display:inline-block;background:var(--go);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:8px}img{width:100%;height:auto;border-radius:8px;margin:26px 0 6px;display:block}figcaption,.ex{font-size:14px;color:var(--dim)}figure{margin:0}.ex{margin:10px 0 4px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 24px}a{color:var(--go)}@media(prefers-color-scheme:dark){a{color:#f0a05c}.play{color:#fff}}
+.code{position:relative;margin:8px 0 14px}pre{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:52px 16px 16px;white-space:pre-wrap;font:14px/1.65 ui-monospace,Consolas,"Malgun Gothic",monospace;max-height:320px;overflow:auto}.code button{position:absolute;right:10px;top:9px;height:34px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+</style></head><body><main>
+<h1>서울 택시</h1><p class="lead">비 온 뒤 서울의 밤거리에서 3분 동안 손님을 태우는 3D 게임입니다. 게임과 함께, 만들 때 쓴 그림과 소리 지시문을 모두 담았습니다.</p>
+<a class="play" href="game.html">게임 하기</a>
+<figure><img src="images/compare.jpg" alt="같은 거리 장면. 왼쪽은 코드로만 만든 1편, 오른쪽은 힉스필드 그림을 입힌 2편" width="1400" height="1272"><figcaption>왼쪽은 코드로만 만든 1편, 오른쪽은 힉스필드 그림을 입힌 2편</figcaption></figure>
+<nav aria-label="차례"><a href="#s1">쓰는 순서</a><a href="#s2">그림 지시문</a><a href="#s3">효과음 지시문</a><a href="#s4">게임에 입히는 지시문</a><a href="#s5">막혔던 점</a></nav>
+<p>코드로만 만든 게임에 힉스필드 그림과 소리를 입힐 때 실제로 쓴 지시문입니다.</p>
+<p>완성된 게임은 <a href="game.html">game.html</a>에서 직접 운전해 볼 수 있습니다. 화면 설정에서 1편과 2편 모습을 바꿔 비교해 보세요.</p>
+<h2 id="s1">쓰는 순서</h2>
+<ol><li>힉스필드 이미지 생성에 아래 영어 지시문을 그대로 붙여 넣습니다.</li><li>나온 그림을 내려받아 Claude에게 게임 코드와 함께 줍니다.</li><li>마지막 장의 한국어 지시문으로 게임에 입혀 달라고 합니다.</li></ol>
+<p>내 게임에 맞게 바꿀 곳은 장소와 물건 이름입니다. 칸 수, 정면, 그림자 없음, 글자 없음 조건은 그대로 두세요. 이 조건이 빠지면 그림을 게임에 붙일 때 이음새가 보입니다.</p>
+<div class="tb"><table><tr><th>만든 것</th><th>쓴 모델</th><th>비용(크레딧)</th></tr><tr><td>거리 표면 그림 7장</td><td>Nano Banana 3</td><td>장당 2</td></tr><tr><td>택시 네 방향 그림</td><td>Nano Banana 3, Seedream 5.5</td><td>2, 2.5</td></tr><tr><td>택시 뒷면 표면</td><td>Seedream 5.5</td><td>2.5</td></tr><tr><td>입체 모델 변환</td><td>Hunyuan 3D v3.1</td><td>27</td></tr><tr><td>효과음 5종</td><td>Mirelo SFX 2.0</td><td>모두 9.6</td></tr></table></div>
+<p>비용은 2026년 12월 28일에 실제로 쓴 값이며, 요금제와 시기에 따라 달라질 수 있습니다.</p>
+<h2 id="s2">그림 지시문</h2>
+<h3>가게 안</h3>
+<p>가게 여덟 곳을 한 장에 담았습니다.</p>
+<div class="code"><button type="button">복사</button><pre>Texture atlas for a video game: an exact grid of 2 columns and 4 rows, eight equal 2:1 rectangles touching each other with no gaps, borders, margins or labels. Each rectangle is a straight-on, perfectly frontal orthographic photo of one ordinary Korean street shop front at night, showing only the glass frontage from floor to ceiling, filling its rectangle edge to edge: aluminium door and window frames, warm or cool interior light on, real interior visible through the glass. The eight shops: 1 convenience store shelves, 2 small restaurant with tables and steel chairs, 3 pharmacy counter with shelves, 4 hair salon with mirrors, 5 fruit and grocery store with crates, 6 laundry with hanging clothes in plastic, 7 closed shop with a grey metal roller shutter, 8 cafe counter with stools. Slightly worn, everyday, documentary photo look, natural colours, slight reflections and dust on glass. No readable text, no logos, no brand packaging, no people.</pre></div>
+<h3>위층 창문</h3>
+<p>불 켜진 창 여덟 개와 꺼진 창 여덟 개입니다.</p>
+<div class="code"><button type="button">복사</button><pre>Texture atlas for a video game: an exact grid of 4 columns and 4 rows, sixteen equal squares touching each other with no gaps, margins or labels. Each square is a perfectly frontal orthographic photo of one upper-floor window of an old Korean commercial building at night, the aluminium sliding window frame filling the square edge to edge. Eight of the squares are lit from inside: office ceiling with fluorescent tubes, yellow curtains, half-drawn vertical blinds, frosted film, private academy classroom, plants on the sill, stacked boxes, paper-covered glass glowing. The other eight are dark: black glass with faint street reflections, closed curtains, rusty security bars, dusty glass, a tinted film. Lit and dark squares mixed like a chessboard. Realistic, worn, water stains on frames, documentary photo look. No text, no people, no logos.</pre></div>
+<h3>건물 벽</h3>
+<p>타일, 벽돌, 콘크리트, 석재 네 가지입니다.</p>
+<div class="code"><button type="button">복사</button><pre>Material texture atlas: an exact grid of 2 columns and 2 rows, four equal squares touching each other with no gaps, margins or labels. Each square is a flat, perfectly frontal photo scan of a weathered exterior wall of a 1980s to 1990s Korean commercial building, evenly and diffusely lit with no shadows, uniform pattern from edge to edge, covering about 3 metres. Top left: small beige rectangular ceramic facade tiles with dark grout and rain streaks. Top right: red-brown brick with pale mortar, slight efflorescence. Bottom left: painted concrete stucco in light grey with water stains and hairline cracks. Bottom right: grey polished granite panels with joints and grime. No windows, no doors, no text, no objects, no perspective.</pre></div>
+<h3>도로와 보도</h3>
+<p>아스팔트 두 가지, 보도블록, 점자블록입니다.</p>
+<div class="code"><button type="button">복사</button><pre>Material texture atlas: an exact grid of 2 columns and 2 rows, four equal squares touching each other with no gaps, margins or labels. Each square is a flat top-down photo scan of a ground surface in Seoul, evenly and diffusely lit with no shadows, no puddles, uniform from edge to edge. Top left: worn dark asphalt road with visible mixed aggregate stones, fine cracks, about 2 metres wide. Top right: old asphalt with tar-sealed crack lines and a patched area, about 4 metres wide. Bottom left: Korean sidewalk interlocking concrete paver blocks, small rectangular blocks 20 by 10 centimetres in mixed grey and dull red in running bond, dirty joints, a few chewing gum spots, about 2 metres wide. Bottom right: yellow tactile paving tiles with raised round dots, 30 centimetre tiles, scuffed, about 1.2 metres wide. No text, no objects, no perspective.</pre></div>
+<h3>빈 간판</h3>
+<p>글씨 없는 간판만 만들고, 상호는 코드로 씁니다.</p>
+<div class="code"><button type="button">복사</button><pre>Texture atlas for a video game on a pure black background, split in two exact halves. Left half: one tall vertical blank illuminated light-box shop sign, frontal, filling the left half edge to edge from top to bottom. Right half: two wide horizontal blank illuminated light-box shop signs stacked one above the other, each filling half the height edge to edge. All signs are plain white translucent flex-face panels with no text at all, thin worn aluminium frame at the very edges, uneven backlight showing faint vertical bright bands from fluorescent tubes inside, darker corners, light dust, rain streaks, small dead insects at the bottom, slight wrinkles in the fabric. Perfectly frontal, no perspective, realistic photo. No letters, no numbers, no logos.</pre></div>
+<h3>포장마차</h3>
+<div class="code"><button type="button">복사</button><pre>Perfectly frontal orthographic photo of the long side of a Korean street food tent (pojangmacha) at night, filling the frame edge to edge with nothing around it: orange-red vinyl tarpaulin at the bottom third and along the top edge, a wide band of clear plastic vinyl window in the middle, slightly foggy with condensation and wrinkles, warm tungsten bulbs glowing inside, blurred silhouettes of four seated customers and a cook behind the plastic, steam, a steel counter with pots, thin steel frame poles, tarp folds, stitched seams, rope ties, rain droplets. Warm light glowing through the orange fabric. Realistic documentary photo, natural exposure. No text, no logos, no recognisable faces.</pre></div>
+<h3>나뭇잎</h3>
+<div class="code"><button type="button">복사</button><pre>Foliage texture atlas: an exact grid of 2 columns and 2 rows on a pure flat white background. In each square, one dense leafy twig cluster of a Korean street tree (zelkova), photographed flat from the front, evenly and diffusely lit with no shadows, many small natural green leaves with visible veins, thin brown twigs, irregular natural outline, filling about 85 percent of its square and not touching the square borders. Four different clusters. Natural slightly dull late-summer green with a few yellowing leaves. No text, no objects.</pre></div>
+<h3>택시 네 방향</h3>
+<p>기준이 될 택시 그림 한 장을 함께 넣고 씁니다. 나온 그림을 앞, 뒤, 왼쪽, 오른쪽으로 잘라 입체 모델 변환에 넣습니다.</p>
+<div class="code"><button type="button">복사</button><pre>Vehicle turnaround reference sheet of the orange taxi from the reference image: exactly the same single car shown four times in a clean 2 by 2 grid on a plain uniform light grey background. Top left: straight front view. Top right: straight rear view. Bottom left: exact left side profile, car facing left. Bottom right: exact right side profile, car facing right. Orthographic telephoto look with no perspective distortion, camera at mid-body height, whole car visible with generous margin in every cell, all four at the same scale. Generic unbranded Korean mid-size sedan, muted orange paint, dry and clean, dark tinted opaque windows, black side mirrors, five double-spoke silver alloy wheels, slim rear LED lamps, simple front grille and LED headlamps, a small cream roof sign reading 택시 on front and rear, plain yellow rear and front licence plates with no text. Flat even shadowless studio light, no reflections of surroundings, no ground shadow. No logos, no emblems, no badges, no lettering on the body, no labels, no grid lines, no text besides the roof sign.</pre></div>
+<p>실제 판매 차와 닮게 나오면 이 문장으로 앞모습을 고칩니다.</p>
+<div class="code"><button type="button">복사</button><pre>Edit this vehicle turnaround sheet. Keep the same 2 by 2 layout, positions, scale, camera, plain grey background, orange paint, wheels, rear lamps, roof sign and body proportions. Change only these things, consistently in all four views: 1) Redesign the front end into an original fictional car that does not resemble any existing production model: a body-coloured smooth nose with no chrome bar and no badge recess, one thin full-width horizontal LED light line, small rectangular headlamps under it, and a simple low black lower intake with plain horizontal slats. 2) A classic three-box sedan side profile with an upright rear pillar, a plain rectangular rear quarter window and black window trim instead of chrome. 3) All window glass solid uniform near-black, opaque, with no interior visible. 4) Both side mirrors black in every view. 5) Remove the roof antenna fin and the exhaust tip. No logos, no emblems, no lettering except 택시 on the roof sign, no ground shadow.</pre></div>
+<h3>택시 뒷면의 빗물</h3>
+<p>입체 모델을 뒤에서 찍은 화면을 넣고 씁니다.</p>
+<div class="code"><button type="button">복사</button><pre>Repaint this orthographic rear view of a taxi as a photorealistic surface texture. The outline, position, size and every edge must stay pixel-aligned with the input: same silhouette, rear window, trunk lid, spoiler lip, lamp shapes, bumper, wheels, mirrors, roof sign box. Do not move, rescale or reframe anything, keep the plain light grey background. Flat even diffuse lighting, no strong highlights, no cast shadows. Surface detail to add: real automotive orange paint with fine clearcoat grain, dense small rain droplets and a few run-down water streaks on the roof, rear window, trunk lid and bumper, light road grime along the lower bumper and around the wheel arches, crisp dark panel gaps around the trunk lid, black rubber window seal, dark tinted rear glass with thin heating lines, a wiped droplet pattern on the glass, detailed red LED tail lamps with light guides and clear lens texture, small round parking sensors in the bumper, tyre tread on the visible tyres. The licence plate is a blank plain yellow plate with a thin black border and no characters. The roof sign is plain blank cream plastic with no characters on any face. No text, no logos, no emblems anywhere.</pre></div>
+<h2 id="s3">효과음 지시문</h2>
+<p>계속 나는 소리는 5초, 한 번 나는 소리는 2.5초로 만들었습니다. 빼고 싶은 소리는 제외 문장에 따로 적습니다.</p>
+<h3>엔진, 5초</h3>
+<div class="code"><button type="button">복사</button><pre>Steady car engine at constant medium RPM, sedan, recorded close from behind near the exhaust, smooth continuous low hum, no gear change, seamless loop</pre></div>
+<p class="ex">제외할 소리</p><div class="code"><button type="button">복사</button><pre>music, voice, horn, acceleration, start, stop, fade</pre></div>
+<h3>젖은 타이어, 5초</h3>
+<div class="code"><button type="button">복사</button><pre>Car tires rolling fast on wet asphalt, constant hissing water spray, continuous steady, no engine, seamless loop</pre></div>
+<p class="ex">제외할 소리</p><div class="code"><button type="button">복사</button><pre>music, voice, horn, engine, fade, skid</pre></div>
+<h3>밤거리, 5초</h3>
+<div class="code"><button type="button">복사</button><pre>Busy city street at night after rain, distant traffic rumble, faint indistinct crowd chatter from street food stalls, soft water drips, wide ambience, seamless loop</pre></div>
+<p class="ex">제외할 소리</p><div class="code"><button type="button">복사</button><pre>music, clear speech, siren, loud horn, fade</pre></div>
+<h3>물웅덩이, 2.5초</h3>
+<div class="code"><button type="button">복사</button><pre>Car tire hitting a deep puddle, one big water splash with droplets falling after</pre></div>
+<p class="ex">제외할 소리</p><div class="code"><button type="button">복사</button><pre>music, voice, horn</pre></div>
+<h3>지나가는 차, 2.5초</h3>
+<div class="code"><button type="button">복사</button><pre>A single car passing by quickly on a wet road, whoosh with doppler, left to right</pre></div>
+<p class="ex">제외할 소리</p><div class="code"><button type="button">복사</button><pre>music, voice, horn</pre></div>
+<h2 id="s4">게임에 입히는 지시문</h2>
+<p>그림과 게임 코드를 함께 주고 Claude에게 보냅니다. three.js로 만든 게임을 기준으로 정리한 문장입니다.</p>
+<div class="code"><button type="button">복사</button><pre>첨부한 그림을 내 three.js 게임의 표면에 입혀 줘.
+
+1. 가게와 창문 그림은 격자 칸 하나가 창 하나다. 창마다 다른 칸을 골라 붙이고, 밤에는 안쪽 불빛처럼 스스로 빛나게 해 줘.
+2. 벽과 도로 그림은 실제 크기에 맞춰 반복해 줘. 벽은 한 칸이 약 3미터, 도로는 약 2미터다. 이음새가 보이지 않게 해 줘.
+3. 간판 글씨는 지금처럼 코드로 쓰고, 빈 간판 그림은 불빛 얼룩으로만 겹쳐 줘.
+4. 나뭇잎 그림은 흰 배경을 투명하게 만들어 써 줘.
+5. 입히기 전과 후를 버튼 하나로 바꿔 볼 수 있게 해 줘.
+6. 같은 위치에서 찍은 전후 사진을 보여 주고, 느려졌는지도 알려 줘.</pre></div>
+<div class="code"><button type="button">복사</button><pre>첨부한 효과음을 게임에 넣어 줘.
+
+1. 엔진 소리는 속도와 가속에 따라 높낮이와 크기를 바꿔 줘.
+2. 타이어 소리는 빨라질수록 커지게 해 줘.
+3. 반복되는 소리는 이어지는 곳이 들리지 않게 겹쳐 줘.
+4. 옆 차가 지나갈 때는 그 방향에서 소리가 나게 해 줘.
+5. 휴대폰은 화면을 눌러야 소리가 나니 소리 버튼을 만들어 줘.</pre></div>
+<h2 id="s5">막혔던 점</h2>
+<div class="tb"><table><tr><th>문제</th><th>해결</th></tr><tr><td>번호판과 간판의 한글이 깨짐</td><td>글자 없는 그림을 만들고 글씨는 코드로 씀</td></tr><tr><td>택시 앞모습이 실제 차와 닮음</td><td>앞모습만 고치는 지시문을 한 번 더 씀</td></tr><tr><td>입체 모델의 뒷면이 흐릿함</td><td>뒤에서 찍은 화면을 다시 그려 그 위에 덮음</td></tr><tr><td>엔진 소리가 저음뿐임</td><td>중간 음을 보태 휴대폰 스피커에서도 들리게 함</td></tr><tr><td>그림을 입히니 화면이 너무 밝음</td><td>빛나는 세기를 낮추고 어두운 부분을 살림</td></tr></table></div>
+<h2>사용 조건</h2><p>코드는 <a href="LICENSE">GPL-3.0</a>입니다. 고쳐서 배포하면 그 코드도 같은 조건으로 공개해야 합니다. 그림과 소리는 힉스필드로 만들었으며, AI 모델 학습에는 쓸 수 없습니다. 3D 화면은 <a href="https://threejs.org">three.js</a>(MIT)로 그립니다.</p>
+</main><script>
+document.querySelectorAll('.code button').forEach(function(b){b.onclick=async function(){var p=b.nextElementSibling,ok=true;try{await navigator.clipboard.writeText(p.textContent)}catch(e){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}b.textContent=ok?'복사됨':'길게 눌러 복사';setTimeout(function(){b.textContent='복사'},1600)}});
+</script></body></html>

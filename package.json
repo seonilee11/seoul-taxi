@@ -1,0 +1,11 @@
+{
+  "name": "seoul-taxi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "비 온 뒤 서울의 밤거리를 달리는 3D 택시 게임",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "three": "^0.188.0" },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

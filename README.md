@@ -20,12 +20,12 @@
 <th width="50%">2편: 그림과 소리를 입혀서</th>
 </tr>
 <tr>
-<td align="center"><a href="videos/ep1.mp4"><img src="images/ep1.gif" width="300" alt="1편 미리보기. 색만 칠한 거리에 기술 열두 개가 하나씩 켜지며 비 온 밤거리로 바뀐다"></a></td>
-<td align="center"><a href="videos/ep2.mp4"><img src="images/ep2.gif" width="300" alt="2편 미리보기. 택시, 가게, 벽, 도로, 포장마차에 사실적인 표면이 차례로 입혀진다"></a></td>
+<td align="center"><a href="https://github.com/seonilee11/seoul-taxi/raw/main/videos/ep1.mp4"><img src="images/ep1.gif" width="300" alt="1편 미리보기. 색만 칠한 거리에 기술 열두 개가 하나씩 켜지며 비 온 밤거리로 바뀐다"></a></td>
+<td align="center"><a href="https://github.com/seonilee11/seoul-taxi/raw/main/videos/ep2.mp4"><img src="images/ep2.gif" width="300" alt="2편 미리보기. 택시, 가게, 벽, 도로, 포장마차에 사실적인 표면이 차례로 입혀진다"></a></td>
 </tr>
 <tr>
-<td align="center"><a href="videos/ep1.mp4">소리와 함께 보기 (48초)</a></td>
-<td align="center"><a href="videos/ep2.mp4">소리와 함께 보기 (44초)</a></td>
+<td align="center"><a href="https://github.com/seonilee11/seoul-taxi/raw/main/videos/ep1.mp4">소리 있는 영상 받기 (48초)</a></td>
+<td align="center"><a href="https://github.com/seonilee11/seoul-taxi/raw/main/videos/ep2.mp4">소리 있는 영상 받기 (44초)</a></td>
 </tr>
 </table>
 
